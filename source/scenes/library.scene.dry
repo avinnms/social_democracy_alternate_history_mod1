@@ -282,7 +282,7 @@ Loyalty: [+ prussian_police_loyalty : loyalty +]
 
 
 @factions
-go-to: neorevisionists if neorevisionism > 0; menu if neorevisionism <= 0
+go-to: neorevisionists if neorevisionism > 0; right_reformists if neorevisionism <= 0 and right_reformism > 0; menu if neorevisionism <= 0 and right_reformism <= 0
 
 **Internal factions of the SPD**
 
@@ -321,7 +321,7 @@ Strength: [+ reformist_strength : strength +]
 Dissent: [+ reformist_dissent : dissent +]
 
 @neorevisionists
-go-to: menu
+go-to: right_reformists if right_reformism > 0; menu if right_reformism <= 0
 
 **Neorevisionists**
 
@@ -331,6 +331,16 @@ Strength: [+ neorevisionist_strength : strength +]
 
 Dissent: [+ neorevisionist_dissent : dissent +]
 
+@right_reformists
+go-to: menu
+
+**Right Reformists/Revisionists**
+
+Right-reformists are a wide range of reformists and neorevisionists who support an authoritarian democratic republic, often-times believing in class collaboration in order to achieve a people's party. They support militarization and working with the right.
+
+Strength: [+ right_reformist_strength : strength +]
+
+Dissent: [+ right_reformist_dissent : dissent +]
 
 @figures
 title: Figures and Charts

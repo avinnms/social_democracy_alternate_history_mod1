@@ -101,6 +101,8 @@ Economic growth: [+ economic_growth_2 +]%
 
 [? if neorevisionism > 0 : Neorevisionist strength: [+ neorevisionist_strength : strength +], dissent: [+ neorevisionist_dissent : dissent +] ?]
 
+[? if right_reformism > 0 : {!<span class="tooltip-text" title="Right reformists seek class collaboration, national solidarity and cooperation with the right.">Right Reformist</span>!} strength: [+ right_reformist_strength : strength +], dissent: [+ right_reformist_dissent : dissent +] ?]
+
 
 @paramilitaries
 on-arrival: {!

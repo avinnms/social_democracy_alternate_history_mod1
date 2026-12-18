@@ -1,0 +1,47 @@
+title: Martin Heidegger
+is-pinned-card: true
+tags: advisor, right_reformist
+card-image: img/portraits/MartinHeidegger.jpg
+view-if: heidegger_advisor = 1
+new-page: true
+#face-image: img/portraits/MartinHeidegger.jpg
+
+= Martin Heidegger
+
+Heidegger is a critical philosopher and university academic. He is a right reformist leader who would want to work with the NSDAP to expand right-wing education.
+
+- @work_with_the_bourgeois
+- @boost_academia
+- @nsdap_cooperation
+- @root: Return to main
+
+@work_with_the_bourgeois
+title: Working with the Bourgeois
+subtitle: Heidegger can improve our relationships with the bourgeois parties.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [+ advisor_action_timer +] months before next advisor action.
+on-arrival: advisor_action_timer = 6; dvp_relation += 5*(1-dissent); ddp_relation += 3*(1-dissent); dnvp_relation += 3*(1-dissent); z_relation += 2*(1-dissent); left_dissent += 3
+
+Heidegger's standing among professors, civil servants and the educated middle class opens doors that are usually closed to Social Democrats. Over dinners and faculty receptions, he assures the bourgeois parties that the SPD is a responsible partner, not a revolutionary threat.
+
+The Left grumbles that we are courting the class enemy.
+
+@boost_academia
+title: Boost Academia
+subtitle: Fund lecture series, student clubs and summer schools with a national bent. -1 resources
+choose-if: advisor_action_timer = 0 and resources > 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if resources <= 0 : Not enough resources. ?]
+on-arrival: advisor_action_timer = 6; resources -= 1; new_middle_spd += 3*(1-dissent); old_middle_spd += 1*(1-dissent); nationalism += 2; right_reformist_strength += 3; left_dissent += 2
+
+Heidegger channels party money into the universities. Students and young academics who would never set foot in a union hall now attend SPD-sponsored lectures on "the German spirit and the social question."
+
+The salaried middle class warms to us, but the lectures lean heavily on national themes, and nationalism rises across the country.
+
+@nsdap_cooperation
+title: Cooperating with the NSDAP
+subtitle: An Unlikely Alliance?
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [+ advisor_action_timer +] months before next advisor action.
+on-arrival: advisor_action_timer = 6; nsdap_relation += 8*(1-dissent); left_dissent += 10
+
+Nazi party leadership are pleased with our shift in political posture, but are suspicious of our intentions. However, we have begun building grassroots relations with the NSDAP.

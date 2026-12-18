@@ -23,6 +23,7 @@ Meanwhile, moderates and reformists draw up proposals for a limited plan of job 
 - @support_labor: Support the Labor view.
 - @support_left: Support the Left view.
 - @support_moderate: Support the Reformist view.
+- @support_right: Support the Right-Reformist view.
 - @defer: Defer making a decision until we have more information.
 - @easy_discard
 
@@ -88,6 +89,28 @@ We have not yet adopted the plan. More work needs to be done.
 on-arrival: reformist_strength += 10; reformist_dissent -= 10; left_dissent += 8; labor_dissent += 6; moderate_plan_adopted = 1; economic_plan = 2; coalition_dissent -= 1 if unemployed > 15; z_relation += 5;
 
 With our hard work, we have convinced the majority of the party to adopt the moderate job creation plan! [? if spd_in_government == 1 : We can begin implementing the plan as soon as possible, as long as we have the Economic or Finance ministries. ?]
+
+# TEMPLATE: the right reformist economic plan. It follows the same pattern as the other views:
+# each choice adds 1 to right_plan_support, and at 2 the party adopts the plan.
+# economic_plan = 4 is new: no other scene reacts to it yet, so add effects for it where you want them.
+@support_right
+subtitle: Begin organizing unions into syndicates and call for mass nationalizations.
+view-if: right_reformism > 0
+unavailable-subtitle: The Right Reformist faction is not strong enough.
+choose-if: historical_mode == 0 or (right_reformist_strength >= left_strength and right_reformist_strength >= center_strength and right_reformist_strength >= labor_strength and right_reformist_strength >= reformist_strength)
+on-arrival: right_plan_support += 1; left_strength -= 10; left_dissent += 5; right_reformist_strength += 10; right_reformist_dissent -= 5; labor_dissent += 5
+go-to: adopt_right if right_plan_support >= 2; support_right_progress if right_plan_support < 2
+
+@support_right_progress
+
+We attempt to convince the party to organize the unions into national syndicates under state supervision, alongside nationalization of key industries. Right reformists argue that only class collaboration under a strong state can end the crisis, while the left and the trade unions denounce the plan as corporatism.
+
+We have not yet adopted the plan. More work needs to be done.
+
+@adopt_right
+on-arrival: right_reformist_strength += 10; right_reformist_dissent -= 10; left_dissent += 10; labor_dissent += 10; right_plan_adopted = 1; economic_plan = 4; nsdap_relation += 5; dnvp_relation += 5
+
+With our hard work, we have convinced the majority of the party to adopt the syndicalist plan! The unions are furious at losing their independence, but the national right watches our turn with interest.
 
 @defer
 

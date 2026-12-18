@@ -21,7 +21,7 @@ Removing advisors will increase dissent from their faction of the party, while s
 
 @rm_main
 title: Remove advisors.
-tags: center_advisor, left_advisor, reformist_advisor, labor_advisor, neorev_advisor, nonfactional_advisor 
+tags: center_advisor, left_advisor, reformist_advisor, right_reformist_advisor, labor_advisor, neorev_advisor, nonfactional_advisor 
 frequency: 1
 
 - #remove_advisor
@@ -286,7 +286,7 @@ go-to: advisor_menu
 
 @advisor_menu
 title: Add other advisors.
-tags: center_advisor, left_advisor, reformist_advisor, labor_advisor, neorev_advisor, nonfactional_advisor
+tags: center_advisor, left_advisor, reformist_advisor, right_reformist_advisor, labor_advisor, neorev_advisor, nonfactional_advisor
 frequency: 1
 
 
@@ -295,6 +295,7 @@ frequency: 1
 - @reformist: Add Reformists
 - @labor: Add Labor
 - @neorev: Add Neorevisionists
+- @right_reformist: Add Right Reformists
 - @nonfactional: Add non-factional advisors
 - @rm_main: Remove advisors instead.
 - @remove_none: Stop changing advisors.
@@ -323,6 +324,11 @@ view-if: n_advisors < 3
 view-if: neorevisionism > 0 and n_advisors < 3
 
 - #neorev_advisor
+
+@right_reformist
+view-if: right_reformism > 0 and n_advisors < 3
+
+- #right_reformist_advisor
 
 @nonfactional
 view-if: n_advisors < 3
@@ -428,7 +434,51 @@ tags: reformist_advisor
 
 Antonie Pfülf is now an advisor.
 
+@add_heidegger
+title: Martin Heidegger
+subtitle: A Freiburg philosopher who wants the party to court the national right.
+is-card: true
+card-image: img/portraits/MartinHeidegger.jpg
+tags: right_reformist_advisor
+view-if: heidegger_advisor = 0 and n_advisors < 3
+on-arrival: heidegger_advisor = 1; n_advisors += 1; right_reformist_strength += 5
+go-to: advisor_menu
 
+Martin Heidegger is now an advisor.
+
+@remove_heidegger
+title: Remove Heidegger
+view-if: heidegger_advisor = 1
+tags: remove_advisor
+on-arrival: heidegger_advisor = 0; right_reformist_dissent += 5; n_advisors -= 1
+go-to: rm_main
+
+Heidegger has been removed as an advisor. The Right Reformist faction disapproves.
+
+# TEMPLATE: a new right reformist advisor. Copy these two blocks, delete the "# " at the start of each line,
+# and replace "newname" everywhere. Also add "Q.newname_advisor = 0;" in root.scene.dry next to the other
+# advisor flags, and make advisors/newname.scene.dry (copy heidegger.scene.dry and change its view-if).
+#
+# @add_newname
+# title: Full Name
+# subtitle: One-line bio. {!<br><br>!}Actions - First Action, Second Action
+# is-card: true
+# card-image: img/portraits/NewName.jpg
+# tags: right_reformist_advisor
+# view-if: newname_advisor = 0 and n_advisors < 3
+# on-arrival: newname_advisor = 1; n_advisors += 1; right_reformist_strength += 5
+# go-to: advisor_menu
+#
+# Full Name is now an advisor.
+#
+# @remove_newname
+# title: Remove Full Name
+# view-if: newname_advisor = 1
+# tags: remove_advisor
+# on-arrival: newname_advisor = 0; right_reformist_dissent += 5; n_advisors -= 1
+# go-to: rm_main
+#
+# Full Name has been removed as an advisor. The Right Reformist faction disapproves.
 
 # left
 

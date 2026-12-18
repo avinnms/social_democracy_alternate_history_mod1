@@ -18,16 +18,19 @@ if (Q.starting_dissent == 0) {
     Q.center_dissent = 0;
     Q.labor_dissent = 5;
     Q.reformist_dissent = 5;
+    Q.right_reformist_dissent = 5;
 } else if (Q.starting_dissent == 1) {
     Q.left_dissent = 20;
     Q.center_dissent = 0;
     Q.labor_dissent = 5;
     Q.reformist_dissent = 5;
+    Q.right_reformist_dissent = 10;
 } else {
     Q.left_dissent = 30;
     Q.center_dissent = 20;
     Q.labor_dissent = 25;
     Q.reformist_dissent = 25;
+    Q.right_reformist_dissent = 25;
 }
 
 Q.starting_relations = Number.parseInt(document.getElementById("starting_relations").value); 

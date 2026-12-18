@@ -1,0 +1,41 @@
+title: Right Forces Request Stahlhelm and Reichsbanner Merger
+subtitle: A New "Democratic" Republic
+new-page: true
+view-if: nsdap_merger = 1 and nsdap_relation >= 75.0 and nsdap_r > 30
+max-visits: 1
+tags: event
+
+= SA-RB Merger?
+
+With our parties now bound together, the NSDAP and the DNVP propose the next step: folding the Reichsbanner into a single "national defense league" alongside the SA and the Stahlhelm, under a joint command.
+
+The Reichsbanner currently numbers [+ rb_strength +] thousand members. Many of them joined to fight these very men in the streets, and few will accept marching beside them. Our Zentrum and DDP comrades in the Reichsbanner are outraged at the very suggestion.
+
+What should we do with this proposition?
+
+- @refuse
+- @joint_committees
+- @full_merger
+
+@refuse
+title: The Reichsbanner stays our own
+subtitle: Refuse the merger outright.
+on-arrival: nsdap_relation -= 15; dnvp_relation -= 5; rb_militancy += 0.02; sa_militancy += 0.05; pro_republic += 3; z_relation += 2; ddp_relation += 2; left_dissent -= 3; neorevisionist_dissent -= 3; right_reformist_dissent += 5
+
+We refuse. The Reichsbanner will remain the shield of the Republic, answerable to no one but its members. The Nazis are furious, and the SA grows more aggressive, but the rank and file of the Reichsbanner stand taller.
+
+@joint_committees
+title: Joint committees for "public order"
+subtitle: Keep the organizations separate, but coordinate with them locally.
+on-arrival: nsdap_relation += 5; dnvp_relation += 3; rb_strength *= 0.9; rb_militancy -= 0.01 if rb_militancy >= 0.02; sa_militancy -= 0.05; sh_militancy -= 0.05; left_dissent += 5; neorevisionist_dissent += 5; z_relation -= 3; ddp_relation -= 3
+
+We agree to local liaison committees with the SA and the Stahlhelm, but keep the Reichsbanner's command in our hands. Street clashes fall somewhat, yet thousands of Reichsbanner men quit in disgust.
+
+@full_merger
+title: Merge the paramilitaries
+subtitle: The Reichsbanner joins the SA and the Stahlhelm under one command.
+on-arrival: nsdap_relation += 15; dnvp_relation += 10; rb_strength *= 0.5; rb_militancy -= 0.05 if rb_militancy >= 0.06; sa_militancy -= 0.15; sh_militancy -= 0.1; left_dissent += 15; neorevisionist_dissent += 10; right_reformist_dissent -= 10; labor_dissent += 5; pro_republic -= 10; kpd_relation -= 10; z_relation -= 10; ddp_relation -= 10; workers_spd -= 5*(1-dissent); paramilitary_merger = 1
+
+The Reichsbanner is dissolved into the new national defense league. Half its members tear up their cards rather than serve alongside the SA; those who remain find themselves taking orders from men they fought in the streets a year ago.
+
+The streets are quieter. Whether they are safer is another question.

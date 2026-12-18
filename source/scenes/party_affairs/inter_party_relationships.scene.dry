@@ -15,6 +15,7 @@ The SPD cannot govern by itself yet. Because we do not have an electoral majorit
 - @liberals: Strengthen our bonds with the left-liberal German Democratic Party and conservative-liberal German People's Party.
 - @center: Strengthen our bonds with the Catholic Center Party.
 - @kpd: Work towards repairing relationships with the Communist Party.
+- @the_right: Reach out to the nationalist right, the DNVP and NSDAP.
 - @spd_alone: The SPD can stand alone for now.
 - @easy_discard
 
@@ -112,6 +113,16 @@ on-arrival: dvp_relation += 5*(1 - dissent)
 The liberal parties (both the [+ ddp_name +] and DVP) are electorally moribund, so perhaps our efforts are best spent elsewhere.
 
 However, given the influence of the DVP among the other right-leaning parties[? if president == "Hindenburg": and with President Hindenburg ?], it can still be helpful to influence them.
+
+@the_right
+subtitle: -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: resources -= 1; dnvp_relation += 5; nsdap_relation += 10; kpd_relation -= 5;
+
+The right are amused by our shift in politics.
+
+However, they are pleased by our new position, and the NSDAP and DNVP look forward to working with us.
 
 @spd_alone
 

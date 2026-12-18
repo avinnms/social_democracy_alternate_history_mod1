@@ -1,0 +1,39 @@
+title: NSDAP requests a merger with the SPD
+subtitle: A New "Democratic" Republic
+new-page: true
+view-if: nsdap_relation >= 54.9 and nsdap_r > 20
+max-visits: 1
+tags: event
+
+= NSDAP Merger?
+
+The National Socialist party has come to us with an unlikely proposition: a merger between the SPD, DNVP, DVP, and the NSDAP. The party's central committee considers this as a threat, however, we can use this to bolster our policies and ensure the NSDAP doesn't get total control of Germany.
+
+What should we do with this proposition?
+
+- @throw_it_out
+- @consider
+- @accept
+
+@throw_it_out
+title: We stand in staunch opposition to this "proposal"
+on-arrival: kpd_relation += 1; z_relation += 2; dvp_relation += 1; dnvp_relation -= 5; nsdap_relation -= 20; workers_dnvp -= 10; workers_nsdap -= 10; right_reformist_dissent += 10 if right_reformism > 0; nsdap_merger_considered = 0
+
+We reject the proposition, angering the right parties. Cooperation with them will be far harder from now on, but the Republic's defenders take heart.
+
+@consider
+title: We consider the proposal
+subtitle: Ask for one more election cycle before giving an answer.
+on-arrival: kpd_relation -= 5; z_relation -= 5; workers_spd -= 5; rural_spd += 5; catholics_spd += 2; new_middle_spd += 1; old_middle_spd += 2; unemployed_spd += 3; nsdap_merger_considered = 1; nsdap_merger_election = n_elections
+
+We consider the proposal, asking the NSDAP to give us another election cycle before deciding whether this would be acceptable.
+
+The Nazis agree to wait, for now. After the next Reichstag election, they will expect an answer.
+
+@accept
+title: SPD forms a tight bond with the Right!
+on-arrival: kpd_relation -= 20; z_relation -= 10; ddp_relation -= 20; dvp_relation -= 15; nsdap_relation += 30; dnvp_relation += 20; coalition_dissent += 4 if spd_in_government; reformist_dissent += 5; left_dissent += 5; neorevisionist_dissent += 5; labor_dissent += 2; rural_spd += 20; workers_spd += 5; old_middle_spd += 10; new_middle_spd += 10; nazi_urgency = 0; right_reformist_strength += 10; right_reformist_dissent -= 10; nsdap_merger = 1; nsdap_merger_considered = 0
+
+Our old bonds have faltered. Hundreds of thousands of our supporters flock to our opponents. However, we have one last hope.
+
+The beginning of the National German State...

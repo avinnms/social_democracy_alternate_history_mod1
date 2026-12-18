@@ -1,0 +1,15 @@
+title: The NSDAP demands an answer
+subtitle: The election is over, and our time to consider has run out.
+new-page: true
+view-if: nsdap_merger_considered = 1 and n_elections > nsdap_merger_election
+max-visits: 1
+tags: event
+
+= An Answer for the NSDAP
+
+The election is over. The National Socialists remind us of our promise: we asked for one more election cycle to weigh their proposed merger of the SPD, DNVP, DVP and NSDAP, and that time has passed.
+
+They will not wait any longer. What is our answer?
+
+- @wanna_merge.throw_it_out
+- @wanna_merge.accept

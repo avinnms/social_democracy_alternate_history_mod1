@@ -1,0 +1,34 @@
+title: Right Reformism: a national socialism?
+new-page: true
+is-card: true
+card-image: img/arbeiterbew.jpg
+view-if: right_reformism == 0 and year >= 1929 and (nationalism >= 62 or nsdap_relation >= 15)
+on-arrival: shuffle_leadership_timer = 0;
+tags: party_affairs
+frequency: 400
+max-visits: 1
+
+# TEMPLATE: the card that unlocks the right reformist faction (right_reformism = 1).
+# It is modelled on neorevisionism.scene.dry. Edit the view-if, effects and text to taste.
+# The faction can also be unlocked by choosing the right reformist ideology in ideology.scene.dry.
+
+= Right Reformism: A National Socialism?
+
+A circle of reformists and former war socialists, inspired by Paul Lensch and Heinrich Cunow, argues that the party must leave class struggle behind. They call for solidarity between workers and the nation, a strong state above party quarrels, and a working relationship with the patriotic right.
+
+- @support_right_reform: Give the right reformists a voice in the party.
+- @reject_right_reform: This is a betrayal of social democracy.
+- @easy_discard
+
+@support_right_reform
+on-arrival: right_reformism = 1; right_reformist_strength += 10; reformist_strength -= 3; nationalism += 2; left_dissent += 5; nsdap_relation += 3; dnvp_relation += 3
+
+The right reformists organize openly within the party. Their journals and meetings attract civil servants, veterans and young academics, but the left is horrified.
+
+- @shuffle_leadership: We should use this opportunity to change the party's leadership.
+- @root: Continue...
+
+@reject_right_reform
+on-arrival: right_reformism = -1; reformist_strength += 3; left_dissent -= 3; kpd_relation += 2
+
+We reject these ideas. Social democracy will not borrow the language of its enemies.

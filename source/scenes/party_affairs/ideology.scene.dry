@@ -18,6 +18,7 @@ The SPD is torn between many different ideological currents. What should be our 
 - @centrist: The Center Marxism of Karl Kautsky remains the best way to resolve our internal contradictions.
 - @labor: We should work with the trade unions to improve the lives of workers.
 - @reform: Following Eduard Bernstein, we should work for ethical socialism, strengthen democracy, and expand the party's electorate.
+- @right_reform: We must rehabilitate the image of Paul Lensch and support national solidarity and prepare the proletariat against Western influence.
 - @easy_discard
 
 @class_struggle
@@ -64,7 +65,19 @@ on-departure: ideology = "reformist"; reformist_strength += 10; democratization 
 
 The reformist wing of the party seeks to preserve the Republic and the democratic system of government, and is most supportive of coalitions with the other pro-democracy parties.
 
+# TEMPLATE: edit the effects and text to taste. Choosing this ideology also unlocks the right reformist faction.
+@right_reform
+on-arrival: {!
+if (Q.ideology && Q.ideology != "right reformist") {
+    Q.changed = 1;
+}
+!}
+go-to: changed if changed = 1
+on-departure: ideology = "right reformist"; right_reformism = 1; right_reformist_strength += 10; right_reformist_dissent -= 5; nationalism += 3; nsdap_relation += 5; dnvp_relation += 5; kpd_relation -= 8; left_dissent += 5
+
+Following Paul Lensch, the right reformists argue that the war proved socialism must be national. They call for solidarity between the classes, a strong state, and a common front with the patriotic right against Western capitalism.
+
 @changed
-on-arrival: left_dissent += 5; center_dissent += 5; labor_dissent += 5; reformist_dissent += 5
+on-arrival: left_dissent += 5; center_dissent += 5; labor_dissent += 5; reformist_dissent += 5; right_reformist_dissent += 5 if right_reformism > 0
 
 We have changed ideologies. Many in the party feel unmoored.
