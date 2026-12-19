@@ -16,6 +16,7 @@ Carlo Mierendorff is the founder of the neo-revisionist ideological tendency, an
 - @root: Return to main
 
 @iron_front_buildup
+view-if: right_collaboration = 0
 title: Build up the Iron Front
 subtitle: Increase our propaganda measures to recruit more members into the Reichsbanner. 
 choose-if: advisor_action_timer == 0 and iron_front_formed
@@ -26,6 +27,7 @@ We have recruited more members into the Reichsbanner.
 
 
 @form_iron_front
+view-if: right_collaboration = 0
 title: Forming the Iron Front
 choose-if: advisor_action_timer == 0 and iron_front_formed == 0 and nazi_urgency >= 2
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?][? if iron_front_formed : The Iron Front has already been formed. ?][? if nazi_urgency < 2 : The party does not yet see the danger of the Nazis. ?]
@@ -34,6 +36,7 @@ go-to: confronting_nazis.iron_front
 
 
 @nazi_urgency
+view-if: right_collaboration = 0
 title: Warning about the Nazis
 subtitle: By warning the party about the Nazis, we can spur our members to action.
 choose-if: advisor_action_timer == 0

@@ -1,0 +1,46 @@
+title: Walther von Lüttwitz
+is-pinned-card: true
+tags: advisor, right_reformist
+card-image: img/portraits/WaltherVLuttwitz.jpg
+view-if: luttwitz_advisor = 1
+new-page: true
+#face-image: img/portraits/WaltherVLuttwitz.jpg
+
+= Walther von Lüttwitz
+
+von Lüttwitz is a disgraced military general who attempted to coup the Weimar Republic in 1920. He is a right reformist leader who would like to work with the DNVP and ensure militancy within our ranks to prepare for the future.
+
+- @ensure_loyalty
+- @boost_militarization
+- @right_cooperation
+- @root: Return to main
+
+@ensure_loyalty
+view-if: spd_prussia
+title: Ensuring State Police Loyalty
+subtitle: von Lüttwitz can force Prussian police to be more loyal to the [+ spd_name +].
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [+ advisor_action_timer +] months before next advisor action.
+on-arrival: advisor_action_timer = 6; dvp_relation += 5*(1-dissent); dnvp_relation += 5*(1-dissent); z_relation += 2*(1-dissent); left_dissent += 1; prussian_police_loyalty += 0.1; prussian_police_strength += 1
+
+von Lüttwitz's previous leadership in the German military is of use to us! Prussian police 
+
+The Left grumbles that we are increasing dangerous militarization
+
+@boost_militarization
+title: Boost Militarization
+subtitle: Fund the Reichsbanner, train them, and ensure their militancy. -1 resources
+choose-if: advisor_action_timer = 0 and resources > 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if resources <= 0 : Not enough resources. ?]
+on-arrival: advisor_action_timer = 6; resources -= 1; new_middle_spd += 1*(1-dissent); old_middle_spd += 0.5*(1-dissent); nationalism += 2; right_reformist_strength += 3; left_dissent += 2; rb_strength += 100; rb_militancy += 0.02
+
+von Lüttwitz begins enhanced training on Reichsbanner forces, increasing militzation and the strength of our paramilitary organization. 
+
+@right_cooperation
+title: Cooperating with the Right
+subtitle: An Unlikely Alliance?
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [+ advisor_action_timer +] months before next advisor action.
+on-arrival: advisor_action_timer = 6; dnvp_relation += 10*(1-dissent); nsdap_relation += 4*(1-dissent); left_dissent += 10
+
+DNVP party leadership are pleased with our shift in political posture, but are suspicious of our intentions. However, we have begun building grassroots relations with the DNVP.

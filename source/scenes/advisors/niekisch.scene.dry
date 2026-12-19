@@ -1,0 +1,47 @@
+title: Ernst Niekisch
+is-pinned-card: true
+tags: advisor, right_reformist
+card-image: img/portraits/ErnstNiekisch.jpg
+view-if: niekisch_advisor = 1
+new-page: true
+#face-image: img/portraits/ErnstNiekisch.jpg
+
+= Ernst Niekisch
+
+Niekisch was an old SPD member who was expelled over militarization issues in 1926. We can attempt to rehabilitate him and his ideas, specifically nationalism and revolutionary socialism.
+
+- @shift_to_right
+- @labor_rights
+- @emergency_fundraising
+- @root: Return to main
+
+@shift_to_right
+title: Shift the SPD to the Right
+subtitle: Niekisch can shift the ideologies of the SPD to the right.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [+ advisor_action_timer +] months before next advisor action.
+on-arrival: advisor_action_timer = 6; dnvp_relation += 5*(1-dissent); z_relation += 2*(1-dissent); left_dissent += 2; right_reformist_strength += 1; nationalism += 2; right_reformist_dissent -= 1; labor_strength += 1
+
+Niekisch's national bolshevikism ideas are popular with both the workers and the right reformists within the party!
+
+The Left opposes this shift, and threatens to break off if we continue to shift this way.
+
+@labor_rights
+title: Push for Labor Rights
+subtitle: Spread pro-union and pro-syndicate messaging.
+choose-if: advisor_action_timer = 0 
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; old_middle_spd += 1*(1-dissent); nationalism += 2; right_reformist_strength += 3; workers_spd += 6; unemployed_spd += 5; labor_strength += 5; labor_dissent -= 2
+
+Niekisch uses our media outreach to spread talk about syndicalizing workplaces and the need for national control over unions.
+
+The labor movement applaud this compromise between labor rights and nationalism.
+
+@emergency_fundraising
+title: Emergency Fundraising
+subtitle: An emergency infusion of resources.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; resources += dues
+
+We have gained +[+ dues +] resources.

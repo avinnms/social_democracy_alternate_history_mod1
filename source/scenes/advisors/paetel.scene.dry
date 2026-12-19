@@ -1,0 +1,49 @@
+title: Karl Otto Paetel
+is-pinned-card: true
+tags: advisor, right_reformist
+card-image: img/portraits/KarlPaetel.jpg
+view-if: paetel_advisor = 1 and year >= 1930
+new-page: true
+#face-image: img/portraits/KarlPaetel.jpg
+
+= Karl Otto Paetel
+
+Paetel is a member of the German Youth Movement's National Revolutionary tendency. He supports overhauling the youth movements as a form to expand interest in the SPD.
+
+- @shift_to_national_revolution
+- @fund_youth_movements
+- @labor_rights
+- @root: Return to main
+
+@shift_to_national_revolution
+title: Shift the SPD's Tendency 
+subtitle: Paetel can shift the ideologies of the SPD to be more revolutionary.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [+ advisor_action_timer +] months before next advisor action.
+on-arrival: advisor_action_timer = 6; dnvp_relation += 2*(1-dissent); z_relation += 2*(1-dissent); right_reformist_strength += 4; nationalism += 2; right_reformist_dissent -= 1; labor_strength += 3; reformist_dissent += 1
+
+Paetel's national bolshevikism is popular with both the workers and the right reformists within the party!
+
+The Reformists listen, but are displeased with this shift.
+
+@fund_youth_movements
+title: Push for Youth Reform
+subtitle: Fund the young movements and encourage nationalist and socialist tendencies. -1 resources.
+choose-if: advisor_action_timer = 0 and resources > 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if resources <= 0 : Not enough resources. ?]
+on-arrival: advisor_action_timer = 6; resources -= 1; nationalism += 2; right_reformist_strength += 3; workers_spd += 6; unemployed_spd += 5; new_middle_spd += 1*(1-dissent); rb_strength += 50; rb_militancy += 0.02; radicalization += 1
+
+Paetel boosts funding for youth movements in the country, creating the Group of Social-Revolutionary Nationalists.
+
+The GSRN is widely successful, as the SPD expanded messaging towards younger voters in Germany.
+
+@labor_rights
+title: Push for Labor Rights
+subtitle: Spread pro-union and pro-syndicate messaging.
+choose-if: advisor_action_timer = 0 
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; old_middle_spd += 1*(1-dissent); nationalism += 2; right_reformist_strength += 3; workers_spd += 6; unemployed_spd += 5; labor_strength += 5; labor_dissent -= 2
+
+Paetel uses our media outreach to spread talk about syndicalizing workplaces and the need for national control over unions.
+
+The labor movement applaud this compromise between labor rights and nationalism.

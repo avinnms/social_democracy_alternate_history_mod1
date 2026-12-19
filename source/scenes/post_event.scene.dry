@@ -79,6 +79,7 @@ if (Q.unemployed <= 1) {
 // saves from before the right reformist faction existed won't have these values.
 Q.right_reformist_strength = Q.right_reformist_strength || 0;
 Q.right_reformist_dissent = Q.right_reformist_dissent || 0;
+Q.spd_name = Q.spd_name || "SPD";
 var total_strength = Q.left_strength + Q.center_strength + Q.labor_strength + Q.reformist_strength + Q.neorevisionist_strength + Q.right_reformist_strength;
 
 // normalize strength for the different factions
@@ -100,6 +101,15 @@ if (Q.dissent < 0) {
     Q.dissent = 0;
 } else if (Q.dissent > 0.95) {
     Q.dissent = 0.95;
+}
+
+// right_collaboration: 1 while the SPD is working with the NSDAP. While it is 1, anti-Nazi
+// and left-front options are hidden (Iron Front, Reichsbanner, SA bans, KPD coalitions, etc).
+// Change this one rule to change when that happens.
+if (Q.nsdap_merger == 1 || Q.paramilitary_merger == 1 || (Q.nsdap_relation || 0) >= 54.9) {
+    Q.right_collaboration = 1;
+} else {
+    Q.right_collaboration = 0;
 }
 
 // 1. update dates

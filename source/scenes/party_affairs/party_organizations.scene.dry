@@ -49,6 +49,7 @@ It is not enough for the SPD to solely be a political party. The Worker Singer's
 [? if sa_strength > 500 : However, it feels frivolous to spend on sports and choirs when the fascists are murdering us in the streets. ?]
 
 @rb
+view-if: right_collaboration = 0
 choose-if: resources > 0
 unavailable-subtitle: Not enough resources.
 subtitle: -1 resources

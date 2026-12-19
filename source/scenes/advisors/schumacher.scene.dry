@@ -27,6 +27,7 @@ on-arrival: advisor_action_timer = 6; resources += dues
 We have gained +[+ dues +] resources.
 
 @build_reichsbanner
+view-if: right_collaboration = 0
 title: Reichsbanner
 subtitle: Schumacher supports providing more resources to the Reichsbanner.
 choose-if: advisor_action_timer = 0

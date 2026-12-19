@@ -455,6 +455,69 @@ go-to: rm_main
 
 Heidegger has been removed as an advisor. The Right Reformist faction disapproves.
 
+@add_niekisch
+title: Ernst Niekisch
+subtitle: TODO: bio
+is-card: true
+card-image: img/portraits/ErnstNiekisch.jpg
+tags: right_reformist_advisor
+view-if: niekisch_advisor = 0 and n_advisors < 3
+on-arrival: niekisch_advisor = 1; n_advisors += 1; right_reformist_strength += 5
+go-to: advisor_menu
+
+TODO: hired text
+
+@remove_niekisch
+title: Remove Niekisch
+view-if: niekisch_advisor = 1
+tags: remove_advisor
+on-arrival: niekisch_advisor = 0; right_reformist_dissent += 5; n_advisors -= 1
+go-to: rm_main
+
+TODO: removed text
+
+@add_paetel
+title: Karl Otto Paetel
+subtitle: TODO: bio
+is-card: true
+card-image: img/portraits/KarlPaetel.jpg
+tags: right_reformist_advisor
+view-if: paetel_advisor = 0 and n_advisors < 3 and year >= 1930
+on-arrival: paetel_advisor = 1; n_advisors += 1; right_reformist_strength += 5
+go-to: advisor_menu
+
+TODO: hired text
+
+@remove_paetel
+title: Remove Paetel
+view-if: paetel_advisor = 1
+tags: remove_advisor
+on-arrival: paetel_advisor = 0; right_reformist_dissent += 5; n_advisors -= 1
+go-to: rm_main
+
+TODO: removed text
+
+@add_luttwitz
+title: Walther von Lüttwitz
+subtitle: TODO: bio
+is-card: true
+card-image: img/portraits/WaltherVLuttwitz.jpg
+tags: right_reformist_advisor
+view-if: luttwitz_advisor = 0 and n_advisors < 3
+on-arrival: luttwitz_advisor = 1; n_advisors += 1; right_reformist_strength += 5
+go-to: advisor_menu
+
+TODO: hired text
+
+@remove_luttwitz
+title: Remove Lüttwitz
+view-if: luttwitz_advisor = 1
+tags: remove_advisor
+on-arrival: luttwitz_advisor = 0; right_reformist_dissent += 5; n_advisors -= 1
+go-to: rm_main
+
+TODO: removed text
+
 # TEMPLATE: a new right reformist advisor. Copy these two blocks, delete the "# " at the start of each line,
 # and replace "newname" everywhere. Also add "Q.newname_advisor = 0;" in root.scene.dry next to the other
 # advisor flags, and make advisors/newname.scene.dry (copy heidegger.scene.dry and change its view-if).

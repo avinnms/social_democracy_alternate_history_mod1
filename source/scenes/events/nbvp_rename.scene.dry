@@ -1,0 +1,30 @@
+title: TODO: title
+subtitle: TODO: subtitle
+new-page: true
+view-if: right_reformism > 0 and spd_name != "NbVp" and right_reformist_strength >= 25 and labor_strength >= 20 and dissent <= 0.15 and (nbvp_declined = 0 or time >= nbvp_declined_time + 12)
+tags: event
+
+# Offers to rename the SPD to the NbVp (National Bolshevik People's Party).
+# Shows when right reformists >= 25 strength, labor >= 20 strength and overall dissent <= 15%.
+# If declined, it can come back 12 months later. Once accepted it never shows again.
+# spd_name is display-only: write [+ spd_name +] in text where the party's name should change.
+# Game logic keeps using "SPD" internally (e.g. chancellor_party == "SPD"), so don't change those.
+
+= TODO: heading
+
+TODO: body text
+
+- @accept_nbvp
+- @decline_nbvp
+
+@accept_nbvp
+title: TODO: accept choice
+on-arrival: spd_name = "NbVp"; nbvp_formed = 1; right_reformist_strength += 10; labor_strength += 5; left_dissent += 15; reformist_dissent += 10; neorevisionist_dissent += 10; center_dissent += 10; nationalism += 5; pro_republic -= 5; nsdap_relation += 10; dnvp_relation += 5; kpd_relation -= 10; workers_spd -= 5*(1-dissent); rural_spd += 5*(1-dissent); old_middle_spd += 3*(1-dissent)
+
+TODO: accept result text
+
+@decline_nbvp
+title: TODO: decline choice
+on-arrival: nbvp_declined = 1; nbvp_declined_time = time; right_reformist_dissent += 5
+
+TODO: decline result text

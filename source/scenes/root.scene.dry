@@ -89,6 +89,8 @@ Q.neorevisionism = 0;
 
 // have the right reformists emerged as a faction? 0 = not yet, 1 = active, -1 = rejected.
 Q.right_reformism = 0;
+// are we collaborating with the right? recalculated every turn in post_event.scene.dry.
+Q.right_collaboration = 0;
 
 // crisis_urgency indicates how seriously the SPD is taking the economic crisis - scale from 0 to 10.
 Q.crisis_urgency = 0;
@@ -414,6 +416,8 @@ Q.old_srpd_r = 0;
 
 // for changing the DDP's name to the DStP
 Q.ddp_name = "DDP";
+// display name of our party; changed by events/nbvp_rename.scene.dry. Logic still uses "SPD" internally.
+Q.spd_name = "SPD";
 
 // array of objects of the form {date: Date(), spd: 10, kpd: 12, ...} for each election
 Q.election_records = [];
@@ -670,6 +674,11 @@ Q.schumacher_advisor = 0; // Kurt Schumacher (post-1930)
 Q.hirschfeld_advisor = 0; // Magnus Hirschfeld
 Q.radbruch_advisor = 0; // Gustav Radbruch
 Q.stampfer_advisor = 0; // Friedrich Stampfer
+// right reformists
+Q.heidegger_advisor = 0; // Martin Heidegger
+Q.niekisch_advisor = 0; // Ernst Niekisch
+Q.paetel_advisor = 0; // Karl Otto Paetel (post-1930)
+Q.luttwitz_advisor = 0; // Walther von Lüttwitz
 !}
 set-bg: img/map_2.jpg
 new-page: true
