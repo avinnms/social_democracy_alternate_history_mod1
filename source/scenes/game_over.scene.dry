@@ -124,7 +124,7 @@ if ((Q.welfare > 0 && Q.judicial_reform >= 2 && Q.womens_work >= 1 && Q.family_l
 
 
 @hitler_wins
-view-if: (chancellor == "Hitler" or president == "Hitler") and (total_defeat==1 or civil_war_seen == 0)
+view-if: (chancellor == "Hitler" or president == "Hitler") and (total_defeat==1 or civil_war_seen == 0) and right_victory = 0 and national_government = 0 and nationalist_war = 0
 title: Adolf Hitler is in undisputed control over Germany.
 tags: endings
 go-to: eg_menu
@@ -188,6 +188,53 @@ Germany is currently in the grip of a civil war, a brutal affair that has no obv
 [? if is_favorable == 0 : The current conditions are not favorable for us. ?][? if west_relation >= 2: Our cause is popular in the West, but their sclerotic governments are reluctant to send us aid. ?][? if soviet_aid >= 1 : The Soviet Union has aided the Communists, but not the socialists and democrats, in an attempt to shape Germany's future government. ?][? if east_aid >= 1 : Poland and Czechoslovakia have sent some assistance against the fascists. ?]
 
 
+# Right-reformist endings (code only; text is TODO).
+# national_victory: we backed the NSDAP/DNVP after Hindenburg's death (right_victory), or the game ends with the
+# SPD still governing in the national coalition with them.
+@national_victory
+title: The National Coalition Reigns in the Reichstag
+view-if: (right_victory == 1 or national_government == 1) and nationalist_war_long == 0 and nationalist_war_defeat == 0
+tags: endings
+go-to: eg_menu
+
+Our right-wing collaboration paid off. The National Coalition has quickly integrated us into their ranks, and are happy that we are cooperating with them on most issues in the newly established Third Reich.
+
+However, scapegoats have been picked, and we have no choice but to watch as they suffer a fate that we contributed to.
+
+@nationalist_war_won
+title: Nationalists Victorious in the War!
+view-if: nationalist_war_victory == 1
+tags: endings
+go-to: eg_menu
+
+Three flags are raised on top of the Reichstag: the Prussians, the Reich's Flag, and our Nationalist Bolshevik Flag.
+
+The country is hopeful for a new way out of the current crisis, and militaristic tendencies reign high in our country.
+
+However, scapegoats have been picked, and we have no choice but to watch as they suffer a fate that we contributed to.
+
+@nationalist_war_lost
+title: Failure in the Nationalist Coup
+view-if: nationalist_war_defeat == 1
+tags: endings
+go-to: eg_menu
+
+Democracy reigns supreme in Germany. [? if kpd_r >= 20: The communists rehabilitate our national bolshevikist ideologues, and form the new Spartacus League to finally achieve their goals of turning Germany Red. ?]
+
+Party leadership are tried and executed. The League of Nations send peacekeepers to ensure the stability of our lost nation.
+
+We have lost.
+
+@nationalist_war_ongoing
+title: The Forever War Continued.
+view-if: nationalist_war_long == 1
+tags: endings
+go-to: eg_menu
+
+With foreign aid rushing to aid either side, there is no telling who will win this fight. [? if soviet_aid >= 1: However, the Soviets are continuing to influence the KPD, and have convinced them to rehabilitate our national bolshevikist ideologues. ?] [? if west_aid >= 1: Social democracies across the world fund our enemies, letting them have access to their armament stockpiles. ?]
+
+"There is many a boy here today who looks on war as all glory, but, boys, it is all hell." - General William Sherman 
+
 @braun_victorious
 title: Otto Braun victorious
 view-if: president == "Braun"
@@ -224,7 +271,7 @@ Albert Einstein, possibly the most famous scientist in the world, has been elect
 
 @spd_victorious
 title: SPD still in government
-view-if: spd_in_government == 1 and chancellor_party == "SPD" and total_defeat == 0 and long_war == 0
+view-if: spd_in_government == 1 and chancellor_party == "SPD" and total_defeat == 0 and long_war == 0 and nationalist_war_long == 0 and nationalist_war_defeat == 0
 tags: endings
 go-to: eg_menu
 

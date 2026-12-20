@@ -59,6 +59,8 @@ Kurt Schumacher is an ambitious rising star in the party, and would be all too w
 - @schumacher_r1: Support Kurt Schumacher.
 - @juchacz_r1: Support Marie Juchacz.
 - @cultural_figure: Support a nonpartisan cultural figure?
+- @nsdap_r1
+- @dnvp_r1
 
 @eckener_r1
 subtitle: -1 resource - After nominating him, we still have to convince the other parties to support him.
@@ -87,7 +89,7 @@ We have endorsed Otto Gessler, independent formerly of the DDP.
 [? if dvp_relation < 40 : With our support of Gessler, the DVP components supporting him have broken away and are now shifting their support to Seldte. ?]
 
 @thalmann_r1
-view-if: kpd_candidate = "Thälmann" 
+view-if: kpd_candidate = "Thälmann" and right_collaboration = 0
 choose-if: kpd_relation >= 50 and reformist_strength < left_strength
 unavailable-subtitle: [? if kpd_relation < 50 : We do not have good enough relations with the Communists, so they are not even willing to accept our support. ?] [? if reformist_strength >= left_strength : The reformist faction is able to dissuade the party from supporting this arrangement. ?]
 
@@ -143,6 +145,31 @@ on-arrival: spd_candidate = "Juchacz"; resources -= 2; is_unity_candidate = 0
 go-to: r1_menu
 
 We have nominated Marie Juchacz as our presidential candidate, the first woman ever to be nominated for this position!
+
+# Right-reformist candidates (code only; text is TODO). Shown while we are right reformist and collaborating with the right.
+# Backing the NSDAP/DNVP candidate adds our votes to theirs. If they win, hitler_takes_power offers
+# support_right_final (the right_victory ending) instead of civil war.
+@nsdap_r1
+title: Support the NSDAP Candidate
+subtitle: We support the NSDAP as an extension of the olive branch
+view-if: right_reformism > 0 and right_collaboration = 1
+on-arrival: spd_candidate = nsdap_candidate; is_unity_candidate = 0; nsdap_relation += 10; dnvp_relation += 3; kpd_relation -= 10; z_relation -= 8; ddp_relation -= 8; left_dissent += 10; reformist_dissent += 10; neorevisionist_dissent += 5; center_dissent += 5; right_reformist_dissent -= 5
+go-to: r1_menu
+
+We have nominated [+ nsdap_candidate +] in the wake of the death of President Hindenburg. 
+
+The party is splitting.
+
+@dnvp_r1
+title: Support the DNVP Candidate
+subtitle: We support the DNVP as an extension of the olive branch
+view-if: right_reformism > 0 and right_collaboration = 1
+on-arrival: spd_candidate = dnvp_candidate; is_unity_candidate = 0; dnvp_relation += 10; nsdap_relation += 3; kpd_relation -= 8; z_relation -= 5; ddp_relation -= 5; left_dissent += 8; reformist_dissent += 8; neorevisionist_dissent += 4; center_dissent += 4; right_reformist_dissent -= 5
+go-to: r1_menu
+
+We have nominated [+ dnvp_candidate +] in the wake of the death of President Hindenburg. 
+
+The party is splitting.
 
 @cultural_figure
 view-if: presidential_powers >= 1 and pro_republic >= 60 and pacifism >= 3
@@ -533,13 +560,14 @@ What should we do?
 - @r2_endorse_adenauer
 - @r2_endorse_gessler
 - @r2_endorse_eckener
+- @r2_endorse_right
 - @r2_campaigning: Can we convince any of the parties to change their endorsements?
 - @r2_vote: Let the voting begin.
 
 @r2_endorse_thalmann
 title: Switch our support to Thälmann of the KPD.
 subtitle: This will hurt our party's support.
-view-if: spd_candidate != "Thälmann" and kpd_candidate = "Thälmann"
+view-if: spd_candidate != "Thälmann" and kpd_candidate = "Thälmann" and right_collaboration = 0
 choose-if: kpd_relation >= 50 and left_strength > reformist_strength
 unavailable-subtitle: [? if kpd_relation < 50 : We do not have good enough relations with the Communists, so they are not even willing to accept our support. ?] [? if reformist_strength >= left_strength : The reformist faction is able to dissuade the party from supporting this bizarre arrangement. ?]
 on-arrival: reformist_dissent += 15; center_dissent += 10; labor_dissent += 5; neorevisionist_dissent += 10; catholics_spd -= 5; workers_spd -= 3; kpd_relation += 10; communist_coalition += 2; z_relation -= 15; dvp_relation -= 15; ddp_relation -= 12
@@ -603,6 +631,20 @@ go-to: r2_campaigning
 
 We have successfully united all of the parties of the Weimar Coalition behind Hugo Eckener!
 
+# Right-reformist: switch to the consolidated far-right candidate for round 2.
+# After r2_start, nsdap_candidate is always the candidate the NSDAP and DNVP agreed on.
+@r2_endorse_right
+title: Switch support to the Right?
+subtitle: The [+ spd_name +] switches to supporting [+ nsdap_candidate +]
+view-if: right_reformism > 0 and right_collaboration = 1 and spd_candidate != nsdap_candidate
+on-arrival: spd_candidate = nsdap_candidate; is_unity_candidate = 0; nsdap_relation += 5; dnvp_relation += 5; kpd_relation -= 10; z_relation -= 8; ddp_relation -= 8; left_dissent += 10; reformist_dissent += 10; right_reformist_dissent -= 5
+max-visits: 1
+go-to: r2_campaigning
+
+We switch from our usual party-line to supporting [+ nsdap_candidate +]. Our party is enraged by this move. 
+
+Is this the beginning of the end?
+
 
 
 @r2_campaigning
@@ -656,6 +698,7 @@ We have passed a constitutional amendment preventing the president from having t
 - @defeat_democratic: We can only defeat the fascists through democratic means!
 
 @fight
+on-arrival: fight_the_right = 1
 
 Do we realize that this means civil war, against the full force of the state?
 
@@ -691,7 +734,7 @@ on-arrival: president = winner; president = "Thälmann" if president == "Thalman
 The election has been won by [+ winner_desc +].
 
 @thalmann_victory
-go-to: thalmann_democrat if presidential_powers; thalmann_civil_war if not presidential_powers
+go-to: thalmann_democrat if presidential_powers; thalmann_civil_war if not presidential_powers and right_collaboration = 0; thalmann_civil_war_right if not presidential_powers and right_collaboration = 1
 
 @thalmann_civil_war
 on-arrival: kpd_relation = 80
@@ -701,6 +744,14 @@ on-arrival: kpd_relation = 80
 Thälmann wastes no time in consolidating power, using all means available to reshape the government. In response, the far-right immediately launches a coup attempt. We have no choice but to unite with the KPD against the fascists...
 
 - @civil_war: This is civil war.
+
+# Thälmann won on Communist votes alone while we collaborate with the right (we cannot back him then).
+# Replaces thalmann_civil_war, whose text has us uniting with the KPD.
+@thalmann_civil_war_right
+
+TODO: text
+
+- @civil_war: TODO: choice
 
 @thalmann_democrat
 

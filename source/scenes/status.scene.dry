@@ -33,12 +33,12 @@ Internal dissent: [+ dissent_percent : dissent +]
 
 President: [+ president +]
 
-Chancellor: [+ chancellor +] ([+ chancellor_party +])
+Chancellor: [+ chancellor +] ([? if chancellor_party == "SPD" : [+ spd_name +]?][? if chancellor_party != "SPD" : [+ chancellor_party +]?])
 
 Reichstag composition:
 
 # 1928: 30, 1930: 25, 1932: 22
-{!<span class="tooltip-text" title="Social Democratic Party of Germany">[+ spd_name +]</span>!}: [+ spd_r +]%
+{!<span class="tooltip-text" title="Social Democratic Party of Germany">!}[+ spd_name +]{!</span>!}: [+ spd_r +]%
 [? if sapd_formed and sapd_r > 0: SAPD: [+ sapd_r +]% ?]
 [? if srpd_formed and srpd_r > 0: SRPD: [+ srpd_r +]% ?]
 # 1928: 15, 1930: 15, 1932: 

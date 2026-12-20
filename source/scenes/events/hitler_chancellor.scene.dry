@@ -15,9 +15,11 @@ What are we to do now?
 
 - @fight: We will fight on the streets to prevent Hitler from taking power.
 - @give_up: We will vote against the nazis in the Reichstag.
+- @hitler_takes_power.join_right_government
 
 
 @fight
+on-arrival: fight_the_right = 1
 
 Do we realize that this means civil war, against the full force of the state?
 

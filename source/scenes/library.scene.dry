@@ -67,7 +67,7 @@ go-to: cabinet if spd_in_government; menu if not spd_in_government
 
 President: [+ president +]
 
-Chancellor: [+ chancellor +] ([+ chancellor_party +])
+Chancellor: [+ chancellor +] ([? if chancellor_party == "SPD" : [+ spd_name +]?][? if chancellor_party != "SPD" : [+ chancellor_party +]?])
 
 Reichstag composition:
 

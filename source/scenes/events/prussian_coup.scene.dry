@@ -46,6 +46,7 @@ achievement: drei_pfeile
 
 
 @defend_2_civil_war
+on-arrival: fight_the_right = 1
 
 Our forces confront the government troops and their supporters on the streets of Berlin, and armed fighting erupts. The reactionaries do not budge from their positions. We are caught at a disadvantage.
 

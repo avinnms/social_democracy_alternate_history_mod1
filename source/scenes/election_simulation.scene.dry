@@ -284,7 +284,7 @@ The electoral system is essentially proportional, with the proportion of Reichst
 **Election results:**
 
 # 1928: 30, 1930: 25, 1932: 22
-SPD: [+ spd_r +]
+[+ spd_name +]: [+ spd_r +]
 
 # 1928: 15, 1930: 15, 1932: 
 Z + BVP: [+ z_r +]

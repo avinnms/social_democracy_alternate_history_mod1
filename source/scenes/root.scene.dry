@@ -91,6 +91,21 @@ Q.neorevisionism = 0;
 Q.right_reformism = 0;
 // are we collaborating with the right? recalculated every turn in post_event.scene.dry.
 Q.right_collaboration = 0;
+// in_national_coalition: 1 while the SPD governs together with the NSDAP/DNVP (see election_1928 national_coalition
+// and hitler_takes_power join_right_government). national_government = in_national_coalition and spd_in_government,
+// recalculated every turn in post_event.scene.dry.
+Q.in_national_coalition = 0;
+Q.national_government = 0;
+// right_victory: 1 if we backed the NSDAP/DNVP when they took power after Hindenburg's death (ends the game).
+Q.right_victory = 0;
+// civil war with the SPD on the nationalist side (see civil_war.scene.dry).
+// fight_the_right is set by the choices where we explicitly take up arms against the Nazis/reactionaries,
+// so those wars are always fought on the republican side.
+Q.fight_the_right = 0;
+Q.nationalist_war = 0;
+Q.nationalist_war_victory = 0;
+Q.nationalist_war_long = 0;
+Q.nationalist_war_defeat = 0;
 
 // crisis_urgency indicates how seriously the SPD is taking the economic crisis - scale from 0 to 10.
 Q.crisis_urgency = 0;

@@ -10,21 +10,26 @@ tags: event
 # spd_name is display-only: write [+ spd_name +] in text where the party's name should change.
 # Game logic keeps using "SPD" internally (e.g. chancellor_party == "SPD"), so don't change those.
 
-= TODO: heading
+= A New Name?
 
-TODO: body text
+With our party line following a new sort of third position ideology, some of our most prominent figures ask if it's time to rename the party.
+
+Behold, the National Bolshevik People's Party (NbVp).
 
 - @accept_nbvp
 - @decline_nbvp
 
 @accept_nbvp
-title: TODO: accept choice
+title: Accept the Proposal
 on-arrival: spd_name = "NbVp"; nbvp_formed = 1; right_reformist_strength += 10; labor_strength += 5; left_dissent += 15; reformist_dissent += 10; neorevisionist_dissent += 10; center_dissent += 10; nationalism += 5; pro_republic -= 5; nsdap_relation += 10; dnvp_relation += 5; kpd_relation -= 10; workers_spd -= 5*(1-dissent); rural_spd += 5*(1-dissent); old_middle_spd += 3*(1-dissent)
 
-TODO: accept result text
+The SPD has been renamed to the NbVp. Our party flag has also changed. The Left and Non-right Reformists are angered, and will probably split from our faction, however the Right Revisionists are pleased.
+
+# The new flag. Put the image at out/html/img/Social_Democracy_Mod-Right_Collaboration_Flag-NazBol.jpg
+{!<div style="text-align:center"><img src="img/Social_Democracy_Mod-Right_Collaboration_Flag-NazBol.jpg" style="max-width:60%; border:3px solid var(--card-border-color)"></div>!}
 
 @decline_nbvp
-title: TODO: decline choice
+title: Decline the Proposal
 on-arrival: nbvp_declined = 1; nbvp_declined_time = time; right_reformist_dissent += 5
 
-TODO: decline result text
+The SPD keeps its name. However, the Right Reformists and Revisionists will continue to press for a rename as long as their ideology is maintained in our party.

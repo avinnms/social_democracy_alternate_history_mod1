@@ -465,7 +465,7 @@ view-if: niekisch_advisor = 0 and n_advisors < 3
 on-arrival: niekisch_advisor = 1; n_advisors += 1; right_reformist_strength += 5
 go-to: advisor_menu
 
-TODO: hired text
+Ernst Niekisch is now an advisor.
 
 @remove_niekisch
 title: Remove Niekisch
@@ -474,7 +474,7 @@ tags: remove_advisor
 on-arrival: niekisch_advisor = 0; right_reformist_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-TODO: removed text
+Niekisch has been removed as an advisor. The Right Reformist faction disapproves.
 
 @add_paetel
 title: Karl Otto Paetel
@@ -486,7 +486,7 @@ view-if: paetel_advisor = 0 and n_advisors < 3 and year >= 1930
 on-arrival: paetel_advisor = 1; n_advisors += 1; right_reformist_strength += 5
 go-to: advisor_menu
 
-TODO: hired text
+Karl Otto Paetel is now an advisor.
 
 @remove_paetel
 title: Remove Paetel
@@ -495,7 +495,7 @@ tags: remove_advisor
 on-arrival: paetel_advisor = 0; right_reformist_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-TODO: removed text
+Paetel has been removed as an advisor. The Right Reformist faction disapproves.
 
 @add_luttwitz
 title: Walther von Lüttwitz
@@ -507,7 +507,7 @@ view-if: luttwitz_advisor = 0 and n_advisors < 3
 on-arrival: luttwitz_advisor = 1; n_advisors += 1; right_reformist_strength += 5
 go-to: advisor_menu
 
-TODO: hired text
+Walther von Lüttwitz is now an advisor.
 
 @remove_luttwitz
 title: Remove Lüttwitz
@@ -516,7 +516,7 @@ tags: remove_advisor
 on-arrival: luttwitz_advisor = 0; right_reformist_dissent += 5; n_advisors -= 1
 go-to: rm_main
 
-TODO: removed text
+Luttwitz has been removed as an advisor. The Right Reformist faction disapproves.
 
 # TEMPLATE: a new right reformist advisor. Copy these two blocks, delete the "# " at the start of each line,
 # and replace "newname" everywhere. Also add "Q.newname_advisor = 0;" in root.scene.dry next to the other

@@ -47,6 +47,7 @@ The miniscule remnants of the Democratic Party (now called the German State Part
 
 
 @support_thalmann
+view-if: right_collaboration = 0
 choose-if: kpd_relation >= 50 and reformist_strength < left_strength
 unavailable-subtitle: [? if kpd_relation < 50 : We do not have good enough relations with the Communists, so they are not even willing to accept our support. ?] [? if reformist_strength >= left_strength : The reformist faction is able to dissuade the party from supporting this arrangement. ?]
 
@@ -260,7 +261,7 @@ Q.braun_votes_disp = Q.braun_votes.toFixed(1);
 Q.hitler_votes_disp = Q.hitler_votes.toFixed(1);
 Q.thalmann_votes_disp = Q.thalmann_votes.toFixed(1);
 !}
-go-to: hindenburg_wins if hindenburg_majority == 1; thalmann_wins if thalmann_majority == 1; hitler_wins if hitler_majority == 1; braun_wins if braun_majority == 1; no_majority_round1 if any_majority == 0 and election_round == 1; round2_results if election_round >= 2
+go-to: hindenburg_wins if hindenburg_majority == 1; thalmann_wins if thalmann_majority == 1 and right_collaboration == 0; thalmann_wins_right if thalmann_majority == 1 and right_collaboration == 1; hitler_wins if hitler_majority == 1; braun_wins if braun_majority == 1; no_majority_round1 if any_majority == 0 and election_round == 1; round2_results if election_round >= 2
 
 Results:
 
@@ -381,7 +382,7 @@ go-to: round2_menu
 The KPD now endorses Braun in the presidential election! We ask them to keep their support low-key, so as to not alienate the bourgeois voters. 
 
 @round2_thalmann
-view-if: spd_support_thalmann == 0 and kpd_support_braun == 0
+view-if: spd_support_thalmann == 0 and kpd_support_braun == 0 and right_collaboration == 0
 choose-if: kpd_relation >= 50 and left_strength > reformist_strength 
 unavailable-subtitle: [? if kpd_relation < 50 : We do not have good enough relations with the Communists, so they are not even willing to accept our support. ?] [? if reformist_strength >= left_strength : The reformist faction is able to dissuade the party from supporting this bizarre arrangement. ?]
 max-visits: 1
@@ -414,7 +415,7 @@ go-to: election_algorithm
 set-jump: post_election
 
 @round2_results
-go-to: hindenburg_wins if hindenburg_plurality == 1; thalmann_wins if thalmann_plurality == 1; braun_wins if braun_plurality == 1; hitler_wins if hitler_plurality == 1
+go-to: hindenburg_wins if hindenburg_plurality == 1; thalmann_wins if thalmann_plurality == 1 and right_collaboration == 0; thalmann_wins_right if thalmann_plurality == 1 and right_collaboration == 1; braun_wins if braun_plurality == 1; hitler_wins if hitler_plurality == 1
 
 
 @hindenburg_wins
@@ -428,6 +429,16 @@ on-arrival: president = "Thälmann"; kpd_relation = 80;
 Ernst Thälmann of the KPD has won the presidency. Immediately, the far-right launches a coup attempt against the government. We have no choice but to unite with the KPD against the fascists...
 
 - @civil_war: This is civil war.
+
+# Thälmann won on Communist votes alone while we collaborate with the right (we cannot back him then).
+# Replaces thalmann_wins, whose text has us uniting with the KPD. civil_war puts us on the right's side
+# when right reformist strength >= 25 (see civil_war.scene.dry).
+@thalmann_wins_right
+on-arrival: president = "Thälmann"
+
+Raise the call to arms to our brothers in the Harzburger Front. Now is the time to act.
+
+- @civil_war: To War!
 
 @hitler_wins
 on-arrival: president = nsdap_candidate; chancellor = "Hitler"; chancellor_party = "NSDAP"

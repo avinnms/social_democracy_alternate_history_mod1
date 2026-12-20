@@ -1,12 +1,25 @@
 title: Civil War
 audio: music/communist/A_las_barricadas.ogg
 on-arrival: {!
+// Which side are we on? If we are right reformist, collaborating with the right, and the right reformists are
+// strong enough, the SPD fights alongside the NSDAP/DNVP against everyone else (nationalist_forces).
+// Wars we entered by explicitly taking up arms against the Nazis/reactionaries set fight_the_right = 1
+// and are always fought on the republican side (republic_forces, the original civil war).
+Q.nationalist_war = 0;
+if (Q.right_reformism > 0 && Q.right_collaboration == 1 && (Q.right_reformist_strength || 0) >= 25 && !Q.fight_the_right) {
+    Q.nationalist_war = 1;
+}
+!}
+go-to: republic_forces if nationalist_war = 0; nationalist_forces if nationalist_war = 1
+
+@republic_forces
+on-arrival: {!
 Q.rb_strength = Math.round(Q.rb_strength);
 Q.sh_strength = Math.round(Q.sh_strength);
 Q.sa_strength = Math.round(Q.sa_strength);
 // re-calculate dissent, in case we transitioned from, say, the KPD support that raised reformist dissent.
-var total_strength = Q.left_strength + Q.center_strength + Q.labor_strength + Q.reformist_strength + Q.neorevisionist_strength;
-var total_dissent = Q.left_strength*Q.left_dissent + Q.center_strength*Q.center_dissent + Q.labor_strength*Q.labor_dissent + Q.reformist_strength*Q.reformist_dissent + Q.neorevisionist_strength*Q.neorevisionist_dissent;
+var total_strength = Q.left_strength + Q.center_strength + Q.labor_strength + Q.reformist_strength + Q.neorevisionist_strength + (Q.right_reformist_strength || 0);
+var total_dissent = Q.left_strength*Q.left_dissent + Q.center_strength*Q.center_dissent + Q.labor_strength*Q.labor_dissent + Q.reformist_strength*Q.reformist_dissent + Q.neorevisionist_strength*Q.neorevisionist_dissent + (Q.right_reformist_strength || 0)*(Q.right_reformist_dissent || 0);
 
 Q.dissent = 0.01*total_dissent/total_strength;
 console.log('new dissent: ' + Q.dissent);
@@ -224,3 +237,203 @@ The battle lines hold, and the SA, Stahlhelm, and pro-coup Reichswehr forces are
 
 - @game_over: Game over.
 
+
+
+# ---------------------------------------------------------------------------------------------
+# Nationalist civil war: SPD + NSDAP + DNVP against everyone else (KPD, the republican Reichswehr
+# officers, and the Prussian police if we don't control Prussia). Code only; all text is TODO.
+# Outcome flags: nationalist_war_victory / nationalist_war_long / nationalist_war_defeat
+# (kept separate from republic_victory / long_war / total_defeat so the republican endings and
+# achievements don't fire). Endings are in game_over.scene.dry.
+# All the numbers below are balance values: tweak freely.
+# ---------------------------------------------------------------------------------------------
+@nationalist_forces
+on-arrival: {!
+Q.rb_strength = Math.round(Q.rb_strength);
+Q.sh_strength = Math.round(Q.sh_strength);
+Q.sa_strength = Math.round(Q.sa_strength);
+// re-calculate dissent (same as republic_forces)
+var total_strength = Q.left_strength + Q.center_strength + Q.labor_strength + Q.reformist_strength + Q.neorevisionist_strength + (Q.right_reformist_strength || 0);
+var total_dissent = Q.left_strength*Q.left_dissent + Q.center_strength*Q.center_dissent + Q.labor_strength*Q.labor_dissent + Q.reformist_strength*Q.reformist_dissent + Q.neorevisionist_strength*Q.neorevisionist_dissent + (Q.right_reformist_strength || 0)*(Q.right_reformist_dissent || 0);
+Q.dissent = 0.01*total_dissent/total_strength;
+if (Q.dissent < 0) {
+    Q.dissent = 0;
+} else if (Q.dissent > 0.95) {
+    Q.dissent = 0.95;
+}
+
+Q.civil_war_seen = 1;
+
+// our side
+Q.total_power = 0;
+Q.rb_power = Q.rb_strength*Q.rb_militancy;
+if (Q.dissent > 0.15) {
+    Q.rb_power *= (1 - Q.dissent/1.5);
+}
+Q.total_power += Q.rb_power;
+// SA: all of it after a merger or with very good relations, half with good relations, a quarter otherwise.
+Q.sa_power = Q.sa_strength*Q.sa_militancy;
+Q.sa_ally_share = 0.25;
+if (Q.nsdap_merger == 1 || Q.paramilitary_merger == 1 || Q.nsdap_relation >= 60) {
+    Q.sa_ally_share = 1;
+} else if (Q.nsdap_relation >= 45) {
+    Q.sa_ally_share = 0.5;
+}
+Q.total_power += Q.sa_power*Q.sa_ally_share;
+// Stahlhelm: same rule with the DNVP (the paramilitary merger also brings them in).
+Q.sh_power = Q.sh_strength*Q.sh_militancy;
+Q.sh_ally_share = 0.25;
+if (Q.paramilitary_merger == 1 || Q.dnvp_relation >= 60) {
+    Q.sh_ally_share = 1;
+} else if (Q.dnvp_relation >= 45) {
+    Q.sh_ally_share = 0.5;
+}
+Q.total_power += Q.sh_power*Q.sh_ally_share;
+// Reichswehr: the officers loyal to us, plus half of the nationalist rest, are on our side.
+if (Q.reichswehr_loyalty < 0) {
+    Q.reichswehr_loyalty = 0;
+}
+Q.reichswehr_ally_share = Q.reichswehr_loyalty + 0.5*(1 - Q.reichswehr_loyalty);
+Q.friendly_reichswehr_power = Q.reichswehr_strength*Q.reichswehr_militancy*Q.reichswehr_ally_share;
+if (Q.national_government == 1) {
+    Q.total_power += Q.friendly_reichswehr_power;
+} else {
+    Q.total_power += Q.friendly_reichswehr_power/2;
+}
+// Prussian police fight for us if we hold Prussia, against us otherwise.
+Q.prussian_police_power = Q.prussian_police_strength*Q.prussian_police_militancy*Q.prussian_police_loyalty;
+if (Q.spd_prussia) {
+    Q.total_power += Q.prussian_police_power;
+}
+// workers who follow us (SPD + NSDAP workers)
+var workers_total = Q.workers_spd + Q.workers_kpd + Q.workers_nsdap + Q.workers_other + Q.workers_dnvp + Q.workers_z;
+Q.normalized_workers_spd = 100*Q.workers_spd/workers_total;
+Q.normalized_workers_kpd = 100*Q.workers_kpd/workers_total;
+Q.normalized_workers_nsdap = 100*Q.workers_nsdap/workers_total;
+Q.normalized_workers_total = Q.normalized_workers_spd + Q.normalized_workers_nsdap*Q.sa_ally_share;
+Q.total_power += (2 - Q.labor_dissent/100)*Q.normalized_workers_total*(2 - Q.unemployed/100)*2.5;
+console.log("Nationalist side strength:", Q.total_power);
+
+// their side
+Q.enemy_power = 0;
+Q.rfb_power = Q.rfb_strength*Q.rfb_militancy;
+Q.enemy_power += Q.rfb_power;
+Q.hostile_reichswehr_power = Q.reichswehr_strength*Q.reichswehr_militancy*(1 - Q.reichswehr_ally_share);
+Q.enemy_power += Q.hostile_reichswehr_power;
+if (!Q.spd_prussia) {
+    Q.enemy_power += Q.prussian_police_power;
+}
+// communist general strike
+Q.enemy_power += 2*Q.normalized_workers_kpd*(2 - Q.unemployed/100)*2.5;
+console.log("Opposing strength:", Q.enemy_power);
+
+Q.nationalist_war_victory = 0;
+Q.nationalist_war_long = 0;
+Q.nationalist_war_defeat = 0;
+if (Q.total_power > Q.enemy_power*1.1) {
+    Q.nationalist_war_victory = 1;
+} else if (Q.total_power/Q.enemy_power >= 0.6) {
+    Q.nationalist_war_long = 1;
+} else {
+    Q.nationalist_war_defeat = 1;
+}
+Q.is_favorable = 0;
+if (Q.total_power >= Q.enemy_power*0.95) {
+    Q.is_favorable = 1;
+}
+// troop counts (thousands) for the Array of Forces text
+Q.nw_sa_allies = Math.round(Q.sa_strength*Q.sa_ally_share);
+Q.nw_sh_allies = Math.round(Q.sh_strength*Q.sh_ally_share);
+Q.nw_reichswehr_allies = Math.round(Q.reichswehr_strength*Q.reichswehr_ally_share);
+Q.nw_reichswehr_enemies = Q.reichswehr_strength - Q.nw_reichswehr_allies;
+!}
+go-to: nw_menu
+
+= The Array of Forces
+
+Our side holds a large share of soldiers, as follows: the Reichsbanner, with [+ rb_strength +] thousand members; the SA, with [+ nw_sa_allies +] thousand troops; the Stahlhelm, with [+ nw_sh_allies +] thousand troops; and [+ nw_reichswehr_allies +] thousand Reichswehr soldiers. [? if spd_prussia: The Prussian police, with [+ prussian_police_strength +] thousand members, also stand with us.?]
+
+Against us stand the Communist RFB, with [+ rfb_strength +] thousand fighters, and [+ nw_reichswehr_enemies +] thousand Reichswehr soldiers. [? if not spd_prussia: The Prussian police, with [+ prussian_police_strength +] thousand members, also oppose us.?]
+
+@nw_menu
+
+- @nw_reichswehr
+- @nw_paramilitaries
+- @nw_general_strike
+- @nw_police
+- @nw_outcome
+
+@nw_reichswehr
+title: Appeal to the Reichswehr
+max-visits: 1
+go-to: nw_menu
+on-arrival: war_choices += 1
+
+The Reichswehr support our call to arms, however some soldiers lay down their arms and flee to neighboring countries.
+
+@nw_paramilitaries
+title: Call the Harzburger Front to arms
+max-visits: 1
+go-to: nw_menu
+on-arrival: war_choices += 1
+
+The Harzburger Front supports us in this war to end democracy for good in Germany. Although still distrusting, [+ spd_name +] promises them goodwill after the war has ended.
+
+@nw_general_strike
+title: Rally the Syndicates
+max-visits: 1
+go-to: nw_menu
+on-arrival: war_choices += 1
+
+The workers split their support. Although many are pleased with the progress that we promise through our commitment to national syndicalism and bolshevikism, some flee to fight with Thalmann.
+
+
+@nw_police
+title: Call up the Prussian police
+max-visits: 1
+view-if: spd_prussia = 1
+go-to: nw_menu
+on-arrival: war_choices += 1
+
+The Prussian police join us en masse. Their officers help train other recruits in our front, and they are happy to fight against the current order.
+
+@nw_outcome
+title: The Battle
+view-if: war_choices >= 2
+go-to: nw_victory if nationalist_war_victory = 1; nw_long if nationalist_war_long = 1; nw_defeat if nationalist_war_defeat = 1
+
+@nw_victory
+
+= Victory..?
+
+The guns fall silent after a quick struggle in the streets of Berlin. 
+
+Across the country, hundreds of thousands of workers, socialists, and Jews pack up their belongings and flee the country in fear of prosecution and execution. The ones that stay pledge loyalty to our national cause, and are quickly rehabilitated for the near future.
+
+Bells ring as millions of nationalist soldiers take the streets and a new flag raises over the Reichstag.
+
+We will build the Third German Empire for us and us only!
+
+- @game_over: Nationalist Victory. Game Over.
+
+@nw_long
+
+= Forever War.
+
+What was supposed to be a quick coup ends as a bloody long war. Tens of thousands are strewn dead across the country, both factory owner and countrymen alike. 
+
+As international volunteers rush to end the war, hoping that they will align Germany to their ideals, everyday life comes to a grinding halt.
+
+Italy has our fate in their hands.
+
+- @game_over: Game Over.
+
+@nw_defeat
+
+Hundreds of thousands of our soldiers lay in puddles of their own blood. Millions more raise their arms in surrender.
+
+The international community sighs in relief, as League of Nations forces spill into our country to clean up the mess that we have made.
+
+Germany remains as a bastion of democracy.
+
+- @game_over: The War is Lost.

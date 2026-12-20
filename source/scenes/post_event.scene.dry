@@ -106,7 +106,12 @@ if (Q.dissent < 0) {
 // right_collaboration: 1 while the SPD is working with the NSDAP. While it is 1, anti-Nazi
 // and left-front options are hidden (Iron Front, Reichsbanner, SA bans, KPD coalitions, etc).
 // Change this one rule to change when that happens.
-if (Q.nsdap_merger == 1 || Q.paramilitary_merger == 1 || (Q.nsdap_relation || 0) >= 54.9) {
+// The national coalition only lasts while the SPD is actually in government.
+if (!Q.spd_in_government) {
+    Q.in_national_coalition = 0;
+}
+Q.national_government = (Q.in_national_coalition == 1 && Q.spd_in_government == 1) ? 1 : 0;
+if (Q.nsdap_merger == 1 || Q.paramilitary_merger == 1 || (Q.nsdap_relation || 0) >= 54.9 || Q.national_government == 1) {
     Q.right_collaboration = 1;
 } else {
     Q.right_collaboration = 0;
