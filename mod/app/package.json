@@ -1,0 +1,7 @@
+{
+  "name": " social_democracy_alternate_history",
+  "version": "1.5.0",
+  "description": "Mod loader for Social Democracy: An Alternate History",
+  "main": "main.js",
+  "private": true
+}

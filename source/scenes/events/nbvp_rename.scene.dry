@@ -25,7 +25,7 @@ on-arrival: spd_name = "NbVp"; nbvp_formed = 1; right_reformist_strength += 10; 
 
 The SPD has been renamed to the NbVp. Our party flag has also changed. The Left and Non-right Reformists are angered, and will probably split from our faction, however the Right Revisionists are pleased.
 
-# The new flag. Put the image at out/html/img/Social_Democracy_Mod-Right_Collaboration_Flag-NazBol.jpg
+# The new flag: mod/img/Social_Democracy_Mod-Right_Collaboration_Flag-NazBol.jpg (served as img/...)
 {!<div style="text-align:center"><img src="img/Social_Democracy_Mod-Right_Collaboration_Flag-NazBol.jpg" style="max-width:60%; border:3px solid var(--card-border-color)"></div>!}
 
 @decline_nbvp

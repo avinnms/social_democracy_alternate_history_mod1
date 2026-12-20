@@ -4,7 +4,8 @@
   "description": "Building the game:",
   "main": "out/html/index.html",
   "scripts": {
-    "dendrynexus": "dendrynexus"
+    "dendrynexus": "dendrynexus",
+    "export-mod": "node tools/export_mod.js"
   },
   "repository": {
     "type": "git",
