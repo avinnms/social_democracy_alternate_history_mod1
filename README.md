@@ -33,14 +33,23 @@ Most all creative aspects of this mod (such as scenes and advisors) were, howeve
 I do not endorse or support any of the extremist ideologies that I present in this mod, and believe that you probably should not get your political opinions from someone who developed this mod in a few days; someone that had to read Wikipedia pages to double-check to make sure what they were writing was accurate.
 
 ## Mod Credits and Sources
+
 Written by avinnms
+
 Developed by avinnms and Claude AI, Product of Anthropic
+
 Designed by avinnms
 
 https://plato.stanford.edu/entries/heidegger/
+
 https://de.wikipedia.org/wiki/Martin_Heidegger
+
 https://en.wikipedia.org/wiki/Ernst_Niekisch
+
 https://en.wikipedia.org/wiki/Karl_Otto_Paetel
+
 https://en.wikipedia.org/wiki/Walther_von_L%C3%BCttwitz
+
 https://en.wikipedia.org/wiki/National_Bolshevism
+
 https://commons.wikimedia.org/wiki/File:Group_of_Social_Revolutionary_Nationalists.svg
