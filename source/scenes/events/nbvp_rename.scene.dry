@@ -1,5 +1,5 @@
-title: TODO: title
-subtitle: TODO: subtitle
+title: A New Party Name
+subtitle: The Right-Reformists come to us with a proposal.
 new-page: true
 view-if: right_reformism > 0 and spd_name != "NbVp" and right_reformist_strength >= 25 and labor_strength >= 20 and dissent <= 0.15 and (nbvp_declined = 0 or time >= nbvp_declined_time + 12)
 tags: event

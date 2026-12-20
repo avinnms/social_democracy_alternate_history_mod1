@@ -457,7 +457,7 @@ Heidegger has been removed as an advisor. The Right Reformist faction disapprove
 
 @add_niekisch
 title: Ernst Niekisch
-subtitle: TODO: bio
+subtitle: Enrst Niekisch is a part of the Old Social Democratic Party who is interested in an ideological shift to the third position.
 is-card: true
 card-image: img/portraits/ErnstNiekisch.jpg
 tags: right_reformist_advisor
@@ -478,7 +478,7 @@ Niekisch has been removed as an advisor. The Right Reformist faction disapproves
 
 @add_paetel
 title: Karl Otto Paetel
-subtitle: TODO: bio
+subtitle: Karl Paetel is an anti-Nazi political journalist and youth organizer, who is interested in a fourth position between the Nazi's and KPD.
 is-card: true
 card-image: img/portraits/KarlPaetel.jpg
 tags: right_reformist_advisor
